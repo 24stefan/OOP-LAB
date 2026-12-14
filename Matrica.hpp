@@ -3,7 +3,7 @@
 
 class Matrica {
 private:
-    double** mat;
+    Tacka** mat;
     int n, m;
     char* naziv;
 public:
