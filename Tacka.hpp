@@ -1,5 +1,8 @@
 #ifndef TACKA_HPP
 #define TACKA_HPP
+
+#include <iostream>
+
 class Tacka{
 
     private: 
@@ -8,6 +11,7 @@ class Tacka{
     public:
     Tacka();
     Tacka(double x, double y, double z);
+   
     ~Tacka();
     
     void unos();
@@ -15,16 +19,23 @@ class Tacka{
     
    static Tacka saberi(Tacka& t1, Tacka& t2);
     static Tacka oduzmi(Tacka& t1, Tacka& t2);
+
+    Tacka& operator+=(const Tacka& druga);
+    Tacka operator*(const Tacka& druga) const;
+    operator double() const;
+
+    friend std::istream& operator>>(std::istream& in, Tacka& tacka);
+    friend std::ostream& operator<<(std::ostream& out, const Tacka& tacka);
     
-    inline double getX() {
+    inline double getX() const {
         return x;
     }
 
-    inline double getY() {
+    inline double getY() const {
         return y;
     }
 
-    inline double getZ() {
+    inline double getZ() const {
         return z;
     }
 
